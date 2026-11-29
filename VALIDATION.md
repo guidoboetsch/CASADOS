@@ -1,5 +1,9 @@
 # Verificación de CASADOS
 
+## Colección de 30 diseños · revisión local del 29/11/2026
+
+En Chrome y WebKit para Windows, los 30 diseños cargaron con el mismo lugar, fecha, cinco momentos y 30 regalos a 320, 390, 430, 844 y 1440 px. Se comprobó que el texto de la portada queda dentro de su sección y que no aparece desplazamiento horizontal. Desde la portada se probaron familias y miniaturas, apertura de la muestra, regreso a la consulta con el diseño elegido y edición de un borrador. La exportación Merengue abrió con su ilustración y tipografía sin solicitudes externas. Las pruebas existentes de cuenta regresiva, RSVP y ZIP también pasaron. Referencia de contenido: [invitación pública](https://casamientomyg.com.ar/). Quedan pendientes la prueba en dispositivos físicos y la verificación de la URL pública después del despliegue.
+
 ## Revisión local · grupos y edad de menores
 
 El 28/11/2026 se verificaron en Chrome a 390 y 1440 px el recorrido desde el editor a la muestra, la conservación de un formulario externo anterior y la invitación exportada en HTML y ZIP. En el paquete del evento, con el servicio de Google simulado y sin tráfico externo, se confirmó una familia de tres; se verificaron la edad obligatoria de cada menor, un bebé de 0 años, el límite de 17, los cupos, el cambio de menor a adulto y una ausencia sin edad. Se simuló un corte **después** de guardar y el reintento no duplicó a nadie. El registro ficticio conservó sus filas anteriores y el contador devolvió solo el total.

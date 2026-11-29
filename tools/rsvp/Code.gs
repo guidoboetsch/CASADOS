@@ -1,7 +1,7 @@
 // Optional, separate Apps Script project per event. No roster, ages or passes are returned to the browser.
 function doGet(e) {
   const page=HtmlService.createTemplateFromFile("Index"), style=e?.parameter?.estilo;
-  page.estilo=["cine","herbario","gaceta","verbena"].includes(style)?style:"cine";
+  page.estilo=typeof style==="string" && /^[a-z][a-z0-9-]{0,40}$/.test(style)?style:"cine";
   return page.evaluate().setTitle("Confirmar asistencia · KAZA").addMetaTag("viewport","width=device-width,initial-scale=1");
 }
 function libro_(){

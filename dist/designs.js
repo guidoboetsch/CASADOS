@@ -67,5 +67,5 @@ background:#260e14 var(--cinema-photo,none) center/cover no-repeat;overflow:hidd
   sheet.id="invitation-style";
   sheet.textContent=':root{--sprig:url("data:image/svg+xml,'+encodeURIComponent(sprig)+'")}\n'+css;
   document.head.append(sheet);
-  window.KazaDesigns = Object.freeze(styles.map(Object.freeze));
+  window.KazaDesigns = Object.freeze([...styles.map(d => ({...d, family: window.KazaCollection.families[0]})), ...window.KazaCollection.additions].map(Object.freeze));
 })();

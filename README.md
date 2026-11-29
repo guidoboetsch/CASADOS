@@ -1,6 +1,6 @@
 # KAZA Comercial
 
-Frontend comercial estático de webs para casamientos creado por Guido y María. La portada presenta su invitación pública mediante un enlace externo; no replica ni procesa datos del evento. La consulta prepara un texto para copiar o abrir en el correo del visitante; el sitio no envía ni almacena mensajes.
+Frontend comercial estático de webs para casamientos creado por Guido y María. La portada enlaza a su invitación pública y usa la información pública de la fiesta como contenido de muestra para los diseños. La consulta prepara un texto para copiar o abrir en el correo del visitante; el sitio no envía ni almacena mensajes.
 
 Repositorio comercial: https://github.com/guidoboetsch/CASADOS
 
@@ -9,7 +9,9 @@ Esta copia parte del rediseño comercial `47d8281`. No contiene el registro de i
 
 ## Revisar localmente
 
-La colección se prueba en la portada, en **Diseños**, sin abrir el editor. Cine es el predeterminado; Herbario, Gaceta y Verbena cambian la composición, la tipografía y los detalles gráficos sin modificar el contenido. El botón de copiar prepara un mensaje con el estilo y, en la web, un enlace que lo preselecciona. No registra ni envía la elección. En el editor, el diseño se guarda con el borrador y viaja dentro de la descarga HTML.
+En **Diseños**, las parejas comparan 30 presets en ocho familias. Cine, Herbario, Gaceta y Verbena conservan sus diseños originales. Cada miniatura abre la misma ficha de Guido y María, con el salón, la fecha, la vestimenta, los cinco momentos del programa y la lista de regalos que figuran en [su invitación pública](https://casamientomyg.com.ar/). La muestra no incluye invitados ni enlaces de cobro o confirmación del casamiento real. **Ver invitación completa** permite recorrerla y **Elegir este diseño** lleva el nombre del preset a la consulta. El enlace de una muestra se puede compartir por estilo, por ejemplo `muestra/index.html?estilo=mapa-de-aventura`.
+
+El editor ofrece las mismas 30 opciones y admite `editor/index.html?estilo=merengue`. Cambiar el diseño conserva el contenido del borrador. El HTML o ZIP descargado incluye la ilustración y tipografía del preset elegido para funcionar sin conexión. Las fuentes de la colección incluyen sus licencias SIL OFL. Al cambiar el contenido o la composición de las portadas, regenerar sus miniaturas con `node tools/presets/miniaturas.cjs` (Playwright y Chrome para desarrollo).
 
 Referencias de producto: [DeCasorio, Argentina](https://www.decasorio.com.ar/) distingue las tareas de pareja e invitado; [Riley & Grey](https://www.rileygrey.com/wedding-website-templates) permite explorar una colección; [Juno, Francia](https://www.wearejuno.fr/faire-part) coordina la invitación con el sitio; [Online Wedding Invitation, Australia](https://onlineweddinginvitation.au/wedding-website-templates) muestra estilos con composiciones diferentes y conserva los datos al alternarlos. KAZA usa sus propios textos, estilos y gráficos, no recursos de esas plataformas.
 

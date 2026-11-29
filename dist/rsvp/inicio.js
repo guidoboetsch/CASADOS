@@ -2,9 +2,16 @@
   "use strict";
   const root=document.getElementById("registro"), aviso=document.getElementById("aviso");
   const demo=document.documentElement.dataset.rsvp==="demo";
+  const html = document.documentElement;
+  const style = demo ? new URLSearchParams(location.search).get("estilo") : html.dataset.estilo;
+  const design = window.KazaCollection.additions.find(d => d.id === style);
+  html.dataset.estilo = design || ["cine","herbario","gaceta","verbena"].includes(style) ? style : "cine";
+  if(design){
+    // Keep forms on a light writing surface, including for dark invitations.
+    const palette = {"--banda":design.accent, "--acento":design.accent, "--suave":"#f4f1eb"};
+    for(const [prop,color] of Object.entries(palette)) html.style.setProperty(prop,color);
+  }
   if(demo){
-    const estilo=new URLSearchParams(location.search).get("estilo");
-    if(["cine","herbario","gaceta","verbena"].includes(estilo))document.documentElement.dataset.estilo=estilo;
     aviso.textContent="Vista de prueba · Usá nombres ficticios. No se envía ni se guarda ninguna respuesta.";
     montarRsvp(root,10);return;
   }

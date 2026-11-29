@@ -5,6 +5,7 @@ function paquete(){
   const dir=path.resolve(__dirname,"../../dist/rsvp"),leer=(base,f)=>fs.readFileSync(path.join(base,f),"utf8");
   let html=leer(dir,"index.html").replace('data-rsvp="demo" data-estilo="cine"','data-rsvp="evento" data-estilo="<?= estilo ?>"');
   html=html.replace('<link rel="stylesheet" href="rsvp.css">',()=>"<style>"+leer(dir,"rsvp.css")+"</style>");
+  html=html.replace('<script src="../presets/catalogo.js"></script>',()=>"<script>"+leer(dir,"../presets/catalogo.js")+"</script>");
   for(const js of ["modelo","form","inicio"])html=html.replace('<script src="'+js+'.js"></script>',()=>"<script>"+leer(dir,js+".js")+"</script>");
   return {"Index.html":html,"Modelo.gs":leer(dir,"modelo.js"),"Code.gs":leer(__dirname,"Code.gs"),"appsscript.json":leer(__dirname,"appsscript.json")};
 }

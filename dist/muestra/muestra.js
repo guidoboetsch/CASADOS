@@ -13,7 +13,7 @@
     document.title = design.name + " · Guido y María · KAZA";
     const landing = "../index.html?estilo=" + design.id;
     document.getElementById("volver").href = landing + "#disenos";
-    document.getElementById("elegir").href = landing + "#consulta";
+    document.getElementById("elegir").href = landing + "#contacto";
   }
   let pendingLink;
   select.onchange = () => {

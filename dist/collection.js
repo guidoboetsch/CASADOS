@@ -6,6 +6,13 @@
   const family = get("design-family"), options = get("catalog-options");
   let current;
 
+  function chooseForContact(design) {
+    const field = get("consult-style"), note = get("consult-design");
+    if (field.value === design.name) return;
+    field.value = design.name;
+    note.hidden = false; note.textContent = "Diseño elegido: " + design.name;
+    field.dispatchEvent(new Event("change", {bubbles:true}));
+  }
   function showChoices(group) {
     options.querySelectorAll("label").forEach(label => label.remove());
     for (const design of designs.filter(item => item.family === group)) {
@@ -18,6 +25,7 @@
       const title = document.createElement("b"); title.textContent = design.name;
       label.append(radio, thumb, title); options.append(label);
       radio.addEventListener("change", () => display(design, true));
+      radio.addEventListener("click", () => chooseForContact(design)); // Includes choosing the already visible first design.
     }
   }
   function display(design, remember) {
@@ -30,8 +38,7 @@
     get("design-copy").textContent = design.note;
     get("open-sample").href = "muestra/index.html?estilo=" + design.id;
     get("choice-status").textContent = "";
-    const chosen = get("consult-design");
-    if (chosen) chosen.textContent = "Diseño elegido: " + design.name;
+    if (remember) chooseForContact(design);
     if (remember && /^https?:$/.test(location.protocol)) {
       const url = new URL(location.href);
       url.searchParams.set("estilo", design.id); history.replaceState(null, "", url);
@@ -39,9 +46,12 @@
   }
   window.KazaCollection.families.forEach(group => family.add(new Option(group, group)));
   family.addEventListener("change", () => display(designs.find(d => d.family === family.value), true));
-  display(invite.find(new URLSearchParams(location.search).get("estilo")), false);
+  const requested = new URLSearchParams(location.search).get("estilo");
+  display(invite.find(requested), false);
+  if (requested === current.id) chooseForContact(current);
 
   get("copy-choice").onclick = async () => {
+    chooseForContact(current);
     let text = "Para nuestra invitación elegimos " + current.name + " de la colección KAZA.";
     if (/^https?:$/.test(location.protocol)) {
       const link = new URL(get("open-sample").href); text += " " + link.href;

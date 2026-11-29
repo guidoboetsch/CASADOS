@@ -1,5 +1,11 @@
 # Verificación de CASADOS
 
+## Portada comercial · Conocenos, Precios y Contactanos
+
+El 29/11/2026 se probó la entrada local y la ruta bajo `/CASADOS/` en Chrome y WebKit. En cinco anchos de 320 a 1440 px se verificó que los cinco accesos estén visibles sin superponerse, y que las tarjetas de precios pasen de dos columnas a una en celular. Ambos botones llevaron al paquete correcto, manteniendo nombre, mensaje y diseño elegido. La consulta general no exigió fecha ni eligió un diseño por defecto. Se verificaron el texto para copiar y su correspondencia con el enlace de correo, los enlaces anteriores `#nosotros` y `#consulta` y el contacto alternativo sin JavaScript.
+
+Pruebas reproducibles: `node tests/browser/portada-comercial.cjs chrome` y `node tests/browser/portada-comercial.cjs webkit`. También se revisó en ambos navegadores el recorrido de los 30 diseños. Pasaron las 15 pruebas de lógica y los recorridos existentes de confirmación y contadores. Sin enviar correos, tocar el evento real ni desplegar esta versión. Quedan para una publicación autorizada la revisión en la URL pública y en un teléfono físico.
+
 ## Colección de 30 diseños · revisión local del 29/11/2026
 
 En Chrome y WebKit para Windows, los 30 diseños cargaron con el mismo lugar, fecha, cinco momentos y 30 regalos a 320, 390, 430, 844 y 1440 px. Se comprobó que el texto de la portada queda dentro de su sección y que no aparece desplazamiento horizontal. Desde la portada se probaron familias y miniaturas, apertura de la muestra, regreso a la consulta con el diseño elegido y edición de un borrador. La exportación Merengue abrió con su ilustración y tipografía sin solicitudes externas. Las pruebas existentes de cuenta regresiva, RSVP y ZIP también pasaron. Referencia de contenido: [invitación pública](https://casamientomyg.com.ar/). Quedan pendientes la prueba en dispositivos físicos y la verificación de la URL pública después del despliegue.

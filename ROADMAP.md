@@ -7,18 +7,19 @@
 - [x] Crear el repositorio comercial independiente GB-Films/kaza-comercial desde la sesión del titular.
 - Migrar la edición comercial a `guidoboetsch/CASADOS` por pedido de Guido. El repositorio anterior se mantiene intacto.
 - Verificar cada despliegue desde el enlace público.
+- [x] Presentar en la portada a María y Guido, una vía de contacto general y dos paquetes: Básico de colección y Personalizado a cotizar. Preparado para revisión, sin publicar tarifas ni habilitar cobros.
 
 ## Sugerencias sin autorización de implementación
 
 La portada, la colección de diseños, el editor y la primera maqueta del salón se trabajan en ramas de revisión. Un borrador no equivale a una función publicada.
 
-- Definir paquetes de servicio y ejemplos adicionales, siempre ficticios.
+- Evaluar otros paquetes y ejemplos de servicio más allá del Básico y el Personalizado.
 - Mejorar preguntas frecuentes y accesibilidad según la revisión de usuarios.
 
 ## Esperan datos y decisión de Guido
 
 - Los próximos cambios comerciales se proponen en CASADOS.
-- Marca definitiva, precios, alcance y proceso de presupuesto.
+- Monto y moneda del Básico si se decide mostrar un precio fijo; alcance y presupuesto de cada Personalizado. Marca definitiva y proceso de presupuesto.
 - Medir el canal de consulta autorizado. La web abre el correo del visitante y no persiste datos; el registro en planilla sigue diferido.
 - Requisitos de privacidad y operación antes de persistir asistencia, datos de invitados o regalos.
 

@@ -9,6 +9,10 @@ Esta copia parte del rediseño comercial `47d8281`. No contiene el registro de i
 
 ## Revisar localmente
 
+La [portada comercial](dist/index.html) tiene cinco accesos: Diseños, El casamiento, Conocenos, Precios y Contactanos. **Conocenos** cuenta cómo María y Guido pasaron de su propia invitación a crear KAZA. **Precios** diferencia el Básico (un diseño de la colección con el contenido de la pareja, precio a consultar) del Personalizado (diseño y funciones a medida, presupuesto según el proyecto). No hay importes publicados, pagos ni verificación de disponibilidad de fechas.
+
+Desde un paquete, **Contactanos** conserva la elección y el diseño que la persona haya elegido expresamente. También admite consultas generales sin diseño ni fecha. El texto se prepara en el navegador: el visitante decide si lo copia o lo envía desde su correo. Sin JavaScript, los botones de cada paquete abren directamente su borrador de correo. Los enlaces anteriores a `#nosotros` y `#consulta` siguen funcionando.
+
 En **Diseños**, las parejas comparan 30 presets en ocho familias. Cine, Herbario, Gaceta y Verbena conservan sus diseños originales. Cada miniatura abre la misma ficha de Guido y María, con el salón, la fecha, la vestimenta, los cinco momentos del programa y la lista de regalos que figuran en [su invitación pública](https://casamientomyg.com.ar/). La muestra no incluye invitados ni enlaces de cobro o confirmación del casamiento real. **Ver invitación completa** permite recorrerla y **Elegir este diseño** lleva el nombre del preset a la consulta. El enlace de una muestra se puede compartir por estilo, por ejemplo `muestra/index.html?estilo=mapa-de-aventura`.
 
 El editor ofrece las mismas 30 opciones y admite `editor/index.html?estilo=merengue`. Cambiar el diseño conserva el contenido del borrador. El HTML o ZIP descargado incluye la ilustración y tipografía del preset elegido para funcionar sin conexión. Las fuentes de la colección incluyen sus licencias SIL OFL. Al cambiar el contenido o la composición de las portadas, regenerar sus miniaturas con `node tools/presets/miniaturas.cjs` (Playwright y Chrome para desarrollo).

@@ -1,6 +1,6 @@
 # KAZA Comercial
 
-Frontend comercial estático de webs para casamientos. La portada presenta la invitación pública de Guido y María mediante un enlace externo; no replica ni procesa datos del evento. El formulario comercial solo prepara un texto para copiar.
+Frontend comercial estático de webs para casamientos. La portada presenta a María y Guido, enlaza su invitación pública y ofrece 30 muestras de diseño sin datos privados. En **Precios** se distinguen el Básico de colección (precio a consultar) y el Personalizado (presupuesto a medida). **Contactanos** conserva el diseño y el paquete elegidos y no exige fecha: prepara un texto para copiar o abrir en el correo del visitante. La web no lo envía ni almacena consultas.
 
 Repositorio comercial: https://github.com/guidoboetsch/CASADOS
 
@@ -9,7 +9,7 @@ Esta copia parte del rediseño comercial `47d8281`. No contiene el registro de i
 
 ## Revisar localmente
 
-Desde la portada, **Diseñar mi invitación** abre `dist/editor/index.html`. El preset inicial tiene portada, día, itinerario, confirmación, regalos y redes. Los bloques se ordenan por arrastre o con botones. El borrador se guarda en el navegador de ese dispositivo; descargarlo genera una invitación HTML sin dependencias del editor. No se publica ni se conecta automáticamente a una planilla. Cada pareja configura sus enlaces de confirmación, regalos y redes.
+El [editor](https://guidoboetsch.github.io/CASADOS/editor/) conserva su enlace directo, sin botón en la portada para clientes. El preset inicial tiene portada, día, itinerario, confirmación, regalos y redes. Los bloques se ordenan por arrastre o con botones. El borrador se guarda en el navegador de ese dispositivo; descargarlo genera una invitación HTML sin dependencias del editor. No se publica ni se conecta automáticamente a una planilla. Cada pareja configura sus enlaces de confirmación, regalos y redes.
 
 Mesas es opcional. El buscador usa coincidencia de nombre completo o código individual y avisa si hay homónimos. Si se exporta con este bloque, sus asignaciones son legibles en el archivo: se recomiendan códigos en lugar de nombres. Quitar el bloque excluye las asignaciones de la exportación.
 

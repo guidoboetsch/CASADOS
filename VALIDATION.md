@@ -4,7 +4,9 @@
 
 La entrega a producción comprende la portada, sus 30 diseños y la demostración estática que se abre desde cada muestra. El editor en producción se conserva; los borradores de salón, contadores, automatización y registro real quedan fuera de esta entrega.
 
-Antes de publicar pasaron `node tests/browser/portada-comercial.cjs chrome` y `node tests/browser/portada-comercial.cjs webkit` desde la entrada bajo `/CASADOS/`: cinco anchos, 30 muestras, consulta de los dos paquetes y paso a la demostración sin envío. Tras el despliegue, repetir con `--public` para revisar la URL oficial. Se comprueba el destino del enlace al casamiento sin visitarlo y no se envían consultas ni confirmaciones. Queda aparte la prueba en un teléfono físico.
+Antes de publicar pasaron `node tests/browser/portada-comercial.cjs chrome` y `node tests/browser/portada-comercial.cjs webkit` desde la entrada bajo `/CASADOS/`: cinco anchos, 30 muestras, consulta de los dos paquetes y paso a la demostración sin envío.
+
+El 29/11/2026 se publicó [la portada de KAZA](https://guidoboetsch.github.io/CASADOS/) desde `main`, versión `d4f82a7042552ebaf941e828179a9ba0dfc17134` ([despliegue exitoso](https://github.com/guidoboetsch/CASADOS/actions/runs/46271544477)). Desde esa URL, la misma prueba con `--public` pasó en Chrome y WebKit: navegación de 320 a 1440 px, paquete y diseño seleccionados en Contactanos, texto para copiar, 30 muestras, formulario de ejemplo y alternativa sin JavaScript. Los 54 archivos HTML, CSS, JS y WebP servidos coincidieron con la entrega, normalizando saltos de línea en textos. Se comprobó el destino del enlace al casamiento sin visitarlo y no se enviaron consultas ni confirmaciones. Los tamaños móviles fueron emulados, no se usó un teléfono físico.
 
 ## Fondo negro e invitación de Guido y María
 

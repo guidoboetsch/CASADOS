@@ -2,12 +2,7 @@
 (() => {
   const labels = {cover:"Portada",day:"El día",timeline:"Itinerario",confirm:"Confirmar",gifts:"Regalos",social:"Redes sociales",seats:"Buscá tu mesa",countdown:"Cuenta regresiva",attendance:"Asistencia confirmada"};
   const defaults = {
-    cover:{names:"Guido y María",mark:"G&M",date:"2026-11-21",photo:"",logo:""},
-    day:{title:"El día",venue:"",address:"",dress:"",map:""},
-    timeline:{title:"Así se vivirá esta noche.",items:"Ceremonia\nRecepción\nFiesta"},
-    confirm:{title:"¿Podés venir?",body:"Nos encantaría que nos acompañes. Avisanos si vas a poder venir.",modo:"grupo",url:"",grupoUrl:""},
-    gifts:{title:"Regalá un recuerdo.",body:"Lo más importante es compartir este día con vos.",url:"",items:""},
-    social:{title:"Seguí la fiesta.",body:"Compartamos las fotos y los momentos de esta noche.",tag:"",url:""},
+    ...window.KazaEvento.blocks,
     seats:{title:"Buscá tu mesa.",rows:""},
     countdown:{title:"Nuestro gran día.",time:"",offset:"-03:00"},
     attendance:{title:"La fiesta toma forma.",source:""}
@@ -17,7 +12,7 @@
   const schema = {
     cover:[["names","Nombres"],["mark","Iniciales del logo"],["date","Fecha","date"],["photo","Foto principal","image"],["logo","Logo de la pareja","image"]],
     day:[["title","Título"],["venue","Salón o lugar"],["address","Dirección"],["dress","Dresscode"],["map","Enlace al mapa","url"]],
-    timeline:[["title","Título"],["items","Momentos de la noche","area","Uno por línea. Para agregar un horario, escribí por ejemplo: 20:30 | Recepción."]],
+    timeline:[["title","Título"],["items","Momentos de la noche","area","Uno por línea. Para agregar un horario, escribí por ejemplo: 20:30 | Recepción. Podés agregar una nota después de otra barra |."]],
     confirm:[["title","Título"],["body","Mensaje","area"],["url","Enlace al formulario externo","url","Se conserva el formulario que elijas para este evento."],["grupoUrl","Formulario de grupos de este evento","url","Pegá la dirección del formulario KAZA activado para esta pareja (terminada en /exec), no la planilla ni un código familiar. Sin conectar, la invitación no recibe respuestas."]],
     gifts:[["title","Título"],["body","Mensaje","area"],["items","Regalos de la pareja","area","Uno por línea. Podés escribir solo el nombre o usar: Nombre del regalo | https://…"],["url","Enlace a la lista de regalos","url"]],
     social:[["title","Título"],["body","Mensaje","area"],["tag","Usuario o hashtag"],["url","Enlace a las redes del evento","url","Podés usar Instagram u otra red."]],
@@ -41,6 +36,10 @@
     const raw=localStorage.getItem(key);
     if(raw){const data=JSON.parse(raw);
       if(!Array.isArray(data.order)||!initial.every(k=>data.order.includes(k))||!data.order.every(k=>Object.hasOwn(labels,k))||new Set(data.order).size!==data.order.length||!data.blocks)throw Error();
+      // A previously saved couple owns its content, even when an older version omitted a field.
+      for(const [block,fields] of Object.entries(window.KazaEvento.blocks)){
+        for(const field of Object.keys(fields)) state.blocks[block][field]="";
+      }
       for(const [k,fields] of Object.entries(defaults))for(const prop of Object.keys(fields)){
         const v=data.blocks[k]?.[prop];
         if(typeof v==="string"&&(!["photo","logo"].includes(prop)||!v||imageOK(v)))state.blocks[k][prop]=v;
@@ -57,7 +56,7 @@
   function safeUrl(value){try{const u=new URL(value);return /^https?:$/.test(u.protocol)&&!u.username&&!u.password?u.href:""}catch{return ""}}
   function grupoUrl(value){try{const u=new URL(value);if(u.origin!=="https://script.google.com"||u.search||u.hash||u.username||u.password||!/^\/macros\/s\/[\w-]+\/exec$/.test(u.pathname))return "";u.searchParams.set("estilo",state.design);return u.href}catch{return ""}}
   function campoActivo(k,p){return k!=="confirm" || (p!=="url"||state.blocks.confirm.modo==="externo") && (p!=="grupoUrl"||state.blocks.confirm.modo==="grupo");}
-  function prettyDate(date){if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return "";const d=new Date(date+"T12:00:00Z");return Number.isNaN(+d)?"":new Intl.DateTimeFormat("es-AR",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(d)}
+  const prettyDate = window.KazaEvento.prettyDate;
   function seatRows(){return state.blocks.seats.rows.split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split("|").map(s=>s.trim()))}
   // This function also runs in the downloaded standalone page. Only exact matches are shown.
   function bindSearch(root){
@@ -72,13 +71,7 @@
   function section(k,inEditor){
     const b=state.blocks[k],s=el("section",undefined,"invite-section "+k);s.dataset.block=k;
     const inner=el("div");s.append(inner);
-    if(k==="cover"){
-      if(b.photo){const img=el("img",undefined,"cover-image");img.src=b.photo;img.alt="";s.prepend(img)}
-      if(b.logo){const logo=el("img",undefined,"image-mark");logo.src=b.logo;logo.alt="Logo de la pareja";inner.append(logo)}
-      else if(b.mark)inner.append(el("div",b.mark,"mark"));
-      inner.append(el("h1",b.names||"Nuestro casamiento"));
-      if(prettyDate(b.date)){const time=el("time",prettyDate(b.date));time.dateTime=b.date;inner.append(time)}return s;
-    }
+    if(k==="cover") return window.KazaInvitation.cover(b, window.KazaInvitation.find(state.design), "h1");
     inner.append(el("p",labels[k],"kicker"),el("h2",b.title||labels[k]));
     const link=(url,label)=>{if(safeUrl(url)){const a=el("a",label,"invite-action");a.href=safeUrl(url);a.target="_blank";a.rel="noopener noreferrer";inner.append(a)}};
     if(k==="countdown"){
@@ -97,10 +90,11 @@
       if(inEditor&&verified?.url===tally.dataset.countSource){figure.firstChild.textContent=verified.n.toLocaleString("es-AR");figure.lastChild.textContent=verified.n===1?"persona confirmada":"personas confirmadas";note.textContent="Última comprobación: "+new Date(verified.at).toLocaleTimeString("es-AR",{hour:"2-digit",minute:"2-digit"})+"."}
       if(inEditor){const test=el("button","Probar conexión","invite-action");test.type="button";test.disabled=!tally.dataset.countSource;tally.append(test)}
       inner.append(tally);
-    }else if(k==="day"){const dl=el("dl");for(const [label,value] of [["Fecha",prettyDate(state.blocks.cover.date)],["Lugar",b.venue],["Dirección",b.address],["Dresscode",b.dress]])if(value){const row=el("div");row.append(el("dt",label),el("dd",value));dl.append(row)}inner.append(dl);link(b.map,"Cómo llegar")}
-    else if(k==="timeline"){const list=el("ol",undefined,"schedule");
-      for(const line of b.items.split("\n").map(l=>l.trim()).filter(Boolean)){const li=el("li"),i=line.indexOf("|");if(i>0)li.append(el("strong",line.slice(0,i).trim()),el("span",line.slice(i+1).trim()));else li.append(el("span",line));list.append(li)}inner.append(list)}
-    else if(k==="seats"){
+    }else if(k==="day"){
+      inner.append(window.KazaInvitation.dayRows(el("dl"),state.blocks));link(b.map,"Cómo llegar");
+    }else if(k==="timeline"){
+      inner.append(window.KazaInvitation.timeline(el("ol",undefined,"schedule"),b.items));
+    }else if(k==="seats"){
       const rows=seatRows().filter(r=>r.length===2&&r.every(Boolean));
       if(!rows.length){inner.append(el("p",inEditor?"Cargá las asignaciones para habilitar la búsqueda.":"Las mesas todavía no están definidas.","hint"));return s}
       const form=el("form",undefined,"table-search"),label=el("label","Nombre completo o código"),input=el("input"),button=el("button","Buscar mesa","invite-action"),out=el("p"),data=el("template");
@@ -125,7 +119,7 @@
     }
     return s;
   }
-  function render(root,inEditor){root.dataset.design=state.design;root.replaceChildren(...state.order.map(k=>section(k,inEditor)));bindSearch(root)}
+  function render(root,inEditor){window.KazaInvitation.apply(root,window.KazaInvitation.find(state.design));root.replaceChildren(...state.order.map(k=>section(k,inEditor)));bindSearch(root)}
   let stopPreview=()=>{};
   function preview(){stopPreview();render($("preview"),true);stopPreview=live.mount($("preview"),true,(url,n,at)=>{verified=n===null?null:{url,n,at}})}
   function focusBlock(){const frame=document.querySelector(".viewport"),block=$("preview").querySelector('[data-block="'+selected+'"]');
@@ -217,7 +211,12 @@
     const meta=doc.createElement("meta");meta.name="viewport";meta.content="width=device-width,initial-scale=1";doc.head.append(meta);
     const stock=state.blocks.cover.photo||state.design!=="cine"?"none":getComputedStyle(document.documentElement).getPropertyValue("--cinema-photo");
     const css=doc.createElement("style");css.textContent=":root{--cinema-photo:"+(stock||"none")+"}body{margin:0;background:#090909}"+$("invitation-style").textContent;doc.head.append(css);
-    const main=el("main",undefined,"invitation");render(main,false);doc.body.append(main);
+    const preset = window.KazaInvitation.find(state.design);
+    if(window.KazaTypefaces[preset.font]) css.append(window.KazaTypefaces[preset.font]);
+    const main=el("main",undefined,"invitation");render(main,false);
+    const art = getComputedStyle($("preview")).getPropertyValue("--preset-art").trim();
+    if(art && !state.blocks.cover.photo) main.style.setProperty("--preset-art",art);
+    doc.body.append(main);
     if(state.order.includes("seats")){const script=doc.createElement("script");script.textContent="("+bindSearch.toString()+")(document);";doc.body.append(script)}
     if(state.order.includes("countdown")||state.order.includes("attendance")){const script=doc.createElement("script");
       script.textContent="("+window.KazaEventLive.toString()+")().mount(document);";doc.body.append(script)}
@@ -236,9 +235,23 @@
     state.order=[...initial];state.blocks=structuredClone(defaults);state.slug="";verified=null;$("event-slug").value="";slugNote();changed();select("cover");save();
   };
   const selector=$("design");
-  designs.forEach(d=>selector.add(new Option(d.name,d.id)));
+  for(const family of window.KazaCollection.families){
+    const group=document.createElement("optgroup");group.label=family;
+    for(const design of designs.filter(d=>d.family===family))group.append(new Option(design.name,design.id));
+    selector.append(group);
+  }
+  const requested = new URLSearchParams(location.search).get("estilo");
+  if(designs.some(d=>d.id===requested)) state.design=requested;
   selector.value=state.design;
   function designNote(){$("design-note").textContent=designs.find(d=>d.id===state.design).note}
-  selector.onchange=()=>{state.design=selector.value;designNote();changed()};
+  selector.onchange=()=>{
+    state.design=selector.value;
+    const url=new URL(location.href);
+    if(url.searchParams.has("estilo")){
+      url.searchParams.set("estilo",state.design);
+      try{history.replaceState(null,"",url)}catch{/* Some local-file browsers keep the original URL. */}
+    }
+    designNote();changed();
+  };
   designNote();list();fields();preview();$("saved").textContent=loadWarning||"Borrador en este navegador";
 })();

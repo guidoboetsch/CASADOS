@@ -1,5 +1,11 @@
 # Verificación de CASADOS
 
+## Portada para clientes · publicación de noviembre de 2026
+
+La entrega a producción comprende la portada, sus 30 diseños y la demostración estática que se abre desde cada muestra. El editor en producción se conserva; los borradores de salón, contadores, automatización y registro real quedan fuera de esta entrega.
+
+Antes de publicar pasaron `node tests/browser/portada-comercial.cjs chrome` y `node tests/browser/portada-comercial.cjs webkit` desde la entrada bajo `/CASADOS/`: cinco anchos, 30 muestras, consulta de los dos paquetes y paso a la demostración sin envío. Tras el despliegue, repetir con `--public` para revisar la URL oficial. Se comprueba el destino del enlace al casamiento sin visitarlo y no se envían consultas ni confirmaciones. Queda aparte la prueba en un teléfono físico.
+
 ## Fondo negro e invitación de Guido y María
 
 El 27/11/2026 se publicó `7c45e06cee18684f0ab92aad46099efd6a5d12aa` en [CASADOS](https://guidoboetsch.github.io/CASADOS/) ([ejecución de Pages](https://github.com/guidoboetsch/CASADOS/actions/runs/46062340385)).
